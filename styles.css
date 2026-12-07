@@ -214,3 +214,4 @@ h1 em,h2 em{font-weight:400;color:var(--green);letter-spacing:-.06em}
 }
 
 .made-by{white-space:nowrap;color:var(--green-dark);letter-spacing:.04em}
+.made-by{font-size:12px}@media(max-width:680px){.made-by{font-size:10px}}
