@@ -1,0 +1,9 @@
+WHAT WE OWE EACH OTHER — WEBSITE DRAFT
+
+Open index.html in a browser to view the homepage. The story cards open a dedicated page for each team.
+
+The visual direction is a school oral-history archive: folios, paper file tabs, ink-green and rust accents, and a slow browseable roll of all team stories. The homepage currently includes 25 moving archive files, three selected story spotlights, and the complete team index.
+
+The draft includes available interview audio and video and readable transcript text where a transcript was present in the supplied folder. A few team folders contained an audio file or questions but no transcript document, so those pages mark the transcript as pending. Current transcripts have no timing cues; audio pages show the full transcript, and the page is ready for timed caption cues when they are added.
+
+Before sharing the site publicly, confirm permission for each interviewee photo, audio recording, and video. The original project folder remains the source for checking permissions and updating content.
