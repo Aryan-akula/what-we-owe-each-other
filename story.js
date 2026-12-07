@@ -53,7 +53,7 @@
     'evaan-dhruv-hridyansh': ['assets/photos/lunch-service.jpg', 'A moment from the school meal service'],
     'abhiram-and-nakshatra': ['assets/photos/everyday-work.jpg', 'A housekeeping worker photographed by Vishista, Yana, and Siya', 'PHOTO BY VISHISTA, YANA & SIYA'],
     'samridhi-and-anya': ['assets/photos/teacher-conversation.jpg', 'Students listening during an interview'],
-    'vishista-yana-and-siya': ['assets/photos/conversation.jpg', 'Vishista, Yana, and Siya interviewing Dr. Apoorva'],
+    'vishista-yana-and-siya': ['assets/photos/conversation.jpg', 'Vishista, Yana, and Siya speaking with Ms. Nikitha'],
   };
   const photo = featurePhotoMap[story.id];
   const featureVisual = photo
