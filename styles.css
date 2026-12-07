@@ -213,8 +213,8 @@ h1 em,h2 em{font-weight:400;color:var(--green);letter-spacing:-.06em}
   .collage-photo--five{grid-column:2;grid-row:auto;display:block}
 }
 
-.made-by{white-space:nowrap;color:var(--green-dark);letter-spacing:.04em}
-.made-by{font-size:12px}@media(max-width:680px){.made-by{font-size:10px}}
+.made-by{white-space:nowrap;color:var(--green-dark);letter-spacing:.04em;font-size:12px}
+@media(max-width:680px){.made-by{font-size:10px}}
 
 
 /* Stronger, clearer section navigation */
@@ -224,3 +224,6 @@ h1 em,h2 em{font-weight:400;color:var(--green);letter-spacing:-.06em}
 .main-nav a:focus-visible{outline:2px solid var(--orange);outline-offset:5px;border-radius:1px}
 @media(max-width:980px){.main-nav{font-size:12px}}
 @media(max-width:680px){.main-nav{font-size:14px}.main-nav a{padding:4px 0}}
+
+.photo-archive{margin:20px 0 0;border-top:1px solid #6a70552b;border-bottom:1px solid #6a70552b}.photo-archive summary{list-style:none;cursor:pointer;padding:17px 0;color:var(--green-dark);font:600 14px var(--serif)}.photo-archive summary::-webkit-details-marker{display:none}.photo-archive summary:after{content:'＋';float:right;color:var(--orange)}.photo-archive[open] summary:after{content:'−'}.photo-archive summary span{float:right;margin-right:15px;color:var(--muted);font:9px var(--mono);letter-spacing:.04em}.photo-archive__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:0 0 20px}.photo-archive figure{margin:0;background:#f8f4e9;padding:7px;box-shadow:0 4px 12px #352d2215}.photo-archive figure button,.photo-archive figure a{display:block;width:100%;height:135px;border:0;padding:0;overflow:hidden;cursor:zoom-in;background:#e6dfce}.photo-archive figure img{width:100%;height:100%;object-fit:cover;transition:transform .45s ease}.photo-archive figure button:hover img,.photo-archive figure a:hover img{transform:scale(1.05)}.photo-archive figcaption{padding:7px 2px 1px;color:var(--green-dark);font:10px/1.35 var(--serif)}.story-gallery{margin:40px auto;max-width:1050px;padding:0 28px}.story-gallery>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.story-gallery__item{margin:0;background:var(--paper);padding:8px}.story-gallery__item button{width:100%;height:220px;padding:0;border:0;background:#e6dfce;cursor:zoom-in;overflow:hidden}.story-gallery__item img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.story-gallery__item button:hover img{transform:scale(1.04)}.story-gallery__item figcaption{padding:8px 2px 2px;font:12px var(--serif);color:var(--green-dark)}
+@media(max-width:680px){.photo-archive__grid{grid-template-columns:repeat(2,1fr);gap:8px}.photo-archive figure button,.photo-archive figure a{height:130px}.photo-archive summary span{display:block;float:none;margin:6px 0 0}.story-gallery{padding:0 16px}}
