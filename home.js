@@ -19,7 +19,7 @@
   let activeFilter = 'All stories';
   let query = '';
 
-  const formatLine = story => story.features.length ? story.features.join(' · ') : 'Transcript in progress';
+  const formatLine = story => story.features.length ? story.features.join(' · ') : (story.audio || story.video || story.transcript?.length ? 'Transcript in progress' : 'Materials needed');
   const cardHref = story => `story.html?story=${encodeURIComponent(story.id)}`;
 
   function featureCard(story, index) {
@@ -45,7 +45,7 @@
   document.querySelector('.hero-index').textContent = `01 / ${String(stories.length).padStart(2, '0')}`;
 
   function archiveFile(story, index) {
-    const labels = story.features.length ? story.features : ['Written account'];
+    const labels = story.features.length ? story.features : (story.audio || story.video || story.transcript?.length ? ['Written account'] : ['Materials needed']);
     const docket = labels.map(label => `<span>${label}</span>`).join('');
     const n = String(index + 1).padStart(2, '0');
     return `<a class="archive-file" draggable="false" href="${cardHref(story)}" aria-label="Open ${story.role} story by ${story.team}">
