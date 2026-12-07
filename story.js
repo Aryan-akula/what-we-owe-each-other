@@ -56,6 +56,8 @@
     'vishista-yana-and-siya': ['assets/photos/conversation.jpg', 'Vishista, Yana, and Siya speaking with Ms. Nikitha'],
   };
   const photo = featurePhotoMap[story.id];
+  const extraPhotos = (story.photos || []).map(item => `<figure class="story-gallery__item"><button type="button" data-photo-viewer data-photo-caption="${esc(item.caption || item.alt)}" aria-label="View photo larger: ${esc(item.alt)}"><img src="${esc(item.src)}" alt="${esc(item.alt)}" loading="lazy"></button><figcaption>${esc(item.caption || item.alt)}</figcaption></figure>`).join('');
+  const storyGallery = extraPhotos ? `<section class="story-gallery"><p class="eyebrow">PHOTOGRAPHS FROM THE FOLDER</p><div>${extraPhotos}</div></section>` : '';
   const featureVisual = photo
     ? `<div class="story-feature__visual"><button type="button" class="photo-viewer-trigger ${story.id === 'abhiram-and-nakshatra' ? 'photo-viewer-trigger--portrait' : ''}" data-photo-viewer data-photo-caption="${esc(photo[2] || photo[1])}" aria-label="View photo larger: ${esc(photo[1])}"><img src="${photo[0]}" alt="${esc(photo[1])}"></button><span class="story-feature__caption">${esc(photo[2] || photo[1])}</span></div>`
     : `<div class="story-feature__visual story-feature__visual--illustration">${illustration()}</div>`;
@@ -69,6 +71,7 @@
     </header>
     <section class="story-feature">${featureVisual}<div class="story-feature__copy"><p class="eyebrow">${story.quote ? 'A THREAD FROM THE CONVERSATION' : 'THE STORY AT A GLANCE'}</p><blockquote>${esc(lead)}</blockquote><p class="story-feature__byline">${story.quote ? `From the interview with a ${esc(story.role.toLowerCase())}` : `A story by ${esc(story.team)}`}</p></div></section>
     <div class="story-layout"><article class="story-main"><p class="eyebrow">WHY THIS WORK MATTERS</p><h2>One role. A whole community.</h2><p class="lead">${esc(story.summary)}</p><p>This conversation asks us to notice the people behind familiar parts of school life, and the care, attention, and trust that their work asks of them.</p></article><aside class="story-side"><span class="side-mark">✳</span><h3>Read with this question</h3><p>What might change if we noticed this work a little more?</p><a href="#full-transcript" class="text-link">Go to the transcript <span>↓</span></a></aside></div>
+    ${storyGallery}
     <section class="media-section"><p class="eyebrow">HEAR IT. WATCH IT. READ IT.</p><h2>Meet the story in its own way.</h2><div class="media-grid ${mediaSections.length === 1 ? 'media-grid--single' : ''}">${mediaSections.join('')}</div></section>
     <section class="transcript-wrap" id="full-transcript"><div class="transcript-head"><div><p class="eyebrow">TRANSCRIPT · FILE ${String(order + 1).padStart(2, '0')}</p><h2 class="story-main">The interview transcript</h2></div><p>${story.transcript?.length ? 'Read the complete conversation at your own pace. This transcript stays open below the story.' : 'The transcript will appear here once it is available.'}</p></div><div class="transcript-text transcript-visible">${transcriptMarkup}</div></section>
     ${reflection}
