@@ -51,7 +51,6 @@
 
   const featurePhotoMap = {
     'evaan-dhruv-hridyansh': ['assets/photos/lunch-service.jpg', 'A moment from the school meal service'],
-    'abhiram-and-nakshatra': ['assets/photos/everyday-work.jpg', 'A housekeeping worker photographed by Vishista, Yana, and Siya', 'PHOTO BY VISHISTA, YANA & SIYA'],
     'samridhi-and-anya': ['assets/photos/teacher-conversation.jpg', 'Students listening during an interview'],
     'vishista-yana-and-siya': ['assets/photos/conversation.jpg', 'Vishista, Yana, and Siya speaking with Ms. Nikitha'],
   };
@@ -62,7 +61,7 @@
     ? `<div class="story-feature__visual"><button type="button" class="photo-viewer-trigger ${story.id === 'abhiram-and-nakshatra' ? 'photo-viewer-trigger--portrait' : ''}" data-photo-viewer data-photo-caption="${esc(photo[2] || photo[1])}" aria-label="View photo larger: ${esc(photo[1])}"><img src="${photo[0]}" alt="${esc(photo[1])}"></button><span class="story-feature__caption">${esc(photo[2] || photo[1])}</span></div>`
     : `<div class="story-feature__visual story-feature__visual--illustration">${illustration()}</div>`;
   const lead = story.quote ? `“${story.quote}”` : story.summary;
-  const reflection = story.reflectionExcerpt ? `<section class="reflection-block"><p class="eyebrow">A NOTE FROM THE TEAM</p><p>${esc(story.reflectionExcerpt)}</p></section>` : '';
+  const reflection = story.reflections?.length ? `<section class="reflection-block story-reflections"><p class="eyebrow">STUDENT REFLECTIONS</p><div class="story-reflections__list">${story.reflections.map(item => `<article class="story-reflections__item"><h3>${esc(item.title)}</h3><p>${esc(item.text)}</p></article>`).join('')}</div></section>` : story.reflectionExcerpt ? `<section class="reflection-block"><p class="eyebrow">A NOTE FROM THE TEAM</p><p>${esc(story.reflectionExcerpt)}</p></section>` : '';
 
   root.innerHTML = `<a class="story-back" href="index.html#all-stories"><span aria-hidden="true">←</span> Back to all stories</a>
     <header class="story-head">
@@ -163,3 +162,4 @@
   }), { threshold: .08 });
   document.querySelectorAll('.reveal').forEach(node => observer.observe(node));
 })();
+
