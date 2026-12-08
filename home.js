@@ -24,17 +24,13 @@
 
   function featureCard(story, index) {
     const main = index === 0;
-    const image = index === 0 ? 'assets/photos/lunch-service.jpg' : index === 1 ? 'assets/photos/everyday-work.jpg' : '';
-    const alt = index === 0 ? 'School staff preparing and serving lunch' : 'A housekeeping worker carrying cleaning supplies';
-    const photoCredit = story.id === 'abhiram-and-nakshatra' ? 'PHOTO BY VISHISTA, YANA & SIYA' : '';
-    const imageCaption = story.id === 'abhiram-and-nakshatra'
-      ? 'Housekeeping worker photographed by Vishista, Yana, and Siya'
-      : 'School staff preparing and serving lunch';
-    const cardByline = story.id === 'abhiram-and-nakshatra'
-      ? `Photo by Vishista, Yana & Siya · ${formatLine(story)}`
-      : `${story.team} · ${formatLine(story)}`;
+    const image = index === 0 ? 'assets/photos/lunch-service.jpg' : '';
+    const alt = 'School staff preparing and serving lunch';
+    const photoCredit = '';
+    const imageCaption = 'School staff preparing and serving lunch';
+    const cardByline = `${story.team} · ${formatLine(story)}`;
     const quote = story.quote ? `<blockquote>“${story.quote}”</blockquote>` : `<blockquote>${story.summary}</blockquote>`;
-    return `<article class="feature-card ${main ? 'feature-card--main' : 'feature-card--small'} ${story.id === 'abhiram-and-nakshatra' ? 'feature-card--face-focus' : ''} ${image ? '' : 'feature-card--plain'} reveal">
+    return `<article class="feature-card ${main ? 'feature-card--main' : 'feature-card--small'}  ${image ? '' : 'feature-card--plain'} reveal">
       ${image ? `<img class="feature-card__image" src="${image}" alt="" loading="lazy"><button type="button" class="feature-card__zoom" data-photo-viewer data-photo-src="${image}" data-photo-alt="${alt}" data-photo-caption="${imageCaption}" aria-label="View photo larger: ${alt}">↗</button>` : ''}<span class="feature-card__wash"></span>${photoCredit ? `<span class="feature-card__photo-credit">${photoCredit}</span>` : ''}
       <a class="feature-card__story" href="${cardHref(story)}"><div class="feature-card__content"><div class="feature-card__meta"><i></i> ${main ? 'A featured conversation' : 'From the collection'} <span>·</span> ${story.role}</div>
       <h3>${story.title}</h3>${quote}<div class="feature-card__bottom"><span>${cardByline}</span><span class="feature-card__arrow" aria-hidden="true">↗</span></div></div></a>
